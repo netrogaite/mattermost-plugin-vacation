@@ -28,3 +28,15 @@ func TestServeHTTP(t *testing.T) {
 
 	assert.Equal("Hello, world!", bodyString)
 }
+
+func TestVacationAPIUnauthorized(t *testing.T) {
+	assert := assert.New(t)
+	plugin := Plugin{}
+	plugin.router = plugin.initRouter()
+	w := httptest.NewRecorder()
+	r := httptest.NewRequest(http.MethodGet, "/api/v1/vacation", nil)
+
+	plugin.ServeHTTP(nil, w, r)
+
+	assert.Equal(http.StatusUnauthorized, w.Result().StatusCode)
+}

@@ -1013,6 +1013,22 @@ export interface PluginRegistry {
         }]
     ): UniqueIdentifier;
 
+    /**
+        * Add a control to the global product header (when supported by the server).
+        * Icon, action, and tooltip follow the same pattern as channel header buttons.
+    */
+    registerProductHeaderButtonAction?(
+        ...args: [
+            icon: ReactResolvable,
+            action: () => void,
+            tooltipText?: ReactResolvable,
+        ] | [{
+            icon: ReactResolvable;
+            action: () => void;
+            tooltipText?: ReactResolvable;
+        }]
+    ): UniqueIdentifier;
+
     registerAppBarComponent(
         ...args: [
             iconUrl: string,

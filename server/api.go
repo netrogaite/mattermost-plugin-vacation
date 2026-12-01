@@ -17,12 +17,15 @@ func (p *Plugin) initRouter() *mux.Router {
 	apiRouter := router.PathPrefix("/api/v1").Subrouter()
 
 	apiRouter.HandleFunc("/hello", p.HelloWorld).Methods(http.MethodGet)
+	apiRouter.HandleFunc("/vacation", p.handleGetVacation).Methods(http.MethodGet)
+	apiRouter.HandleFunc("/vacation", p.handlePutVacation).Methods(http.MethodPut)
+	apiRouter.HandleFunc("/vacation/{userID}", p.handleGetUserVacation).Methods(http.MethodGet)
 
 	return router
 }
 
 // ServeHTTP demonstrates a plugin that handles HTTP requests by greeting the world.
-// The root URL is currently <siteUrl>/plugins/com.mattermost.plugin-starter-template/api/v1/. Replace com.mattermost.plugin-starter-template with the plugin ID.
+// The root URL is <siteUrl>/plugins/com.github.netrogaite.vacation/api/v1/.
 func (p *Plugin) ServeHTTP(c *plugin.Context, w http.ResponseWriter, r *http.Request) {
 	p.router.ServeHTTP(w, r)
 }

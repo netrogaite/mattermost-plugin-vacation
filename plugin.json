@@ -1,10 +1,12 @@
 {
-    "id": "com.mattermost.plugin-starter-template",
-    "name": "Plugin Starter Template",
-    "description": "This plugin serves as a starting point for writing a Mattermost plugin.",
-    "homepage_url": "https://github.com/mattermost/mattermost-plugin-starter-template",
-    "support_url": "https://github.com/mattermost/mattermost-plugin-starter-template/issues",
-    "icon_path": "assets/starter-template-icon.svg",
+    "id": "com.github.netrogaite.vacation",
+    "name": "Vacation",
+    "description": "Set vacation dates and warn people before they message you directly.",
+    "homepage_url": "https://github.com/netrogaite/mattermost-plugin-vacation",
+    "support_url": "https://github.com/netrogaite/mattermost-plugin-vacation/issues",
+    "release_notes_url": "https://github.com/netrogaite/mattermost-plugin-vacation/releases/tag/v1.0.0",
+    "version": "1.0.0",
+    "icon_path": "public/palm-tree.svg",
     "min_server_version": "6.2.1",
     "server": {
         "executables": {
